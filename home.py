@@ -2,7 +2,7 @@ import customtkinter as ctk
 
 # Theme settings
 ctk.set_appearance_mode("light")  # "dark" or "light"
-ctk.set_default_color_theme("blue")  # "green", "dark-blue"
+ctk.set_default_color_theme("green")  # "green", "dark-blue"
 
 class ExpenseApp(ctk.CTk):
     def __init__(self):
