@@ -2,68 +2,118 @@ import customtkinter as ctk
 import mysql.connector
 from tkinter import messagebox
 
-# Configure CustomTkinter appearance
-ctk.set_appearance_mode("System")   # Options: "System", "Light", "Dark"
-ctk.set_default_color_theme("blue") # Other themes: "green", "dark-blue"
-
-# Database connection function
+# ========== Database Connection ==========
 def connect_db():
     return mysql.connector.connect(
         host="localhost",
-        user="root",          # change this to your MariaDB username
-        password="password",  # change this to your MariaDB password
-        database="testdb"
+        user="root",          # change to your MariaDB username
+        password="password",  # change to your MariaDB password
+        database="finance_app"
     )
 
-# Save data to database
-def save_data():
-    name = entry_name.get()
-    email = entry_email.get()
+# ========== Main Application ==========
+class FinanceApp(ctk.CTk):
+    def __init__(self):
+        super().__init__()
 
-    if name == "" or email == "":
-        messagebox.showwarning("Warning", "Please fill in all fields")
-        return
+        self.title("Personal Finance App")
+        self.geometry("800x500")
 
-    try:
-        db = connect_db()
-        cursor = db.cursor()
-        sql = "INSERT INTO users (name, email) VALUES (%s, %s)"
-        cursor.execute(sql, (name, email))
-        db.commit()
-        db.close()
+        # configure grid
+        self.grid_columnconfigure(1, weight=1)
+        self.grid_rowconfigure(0, weight=1)
 
-        messagebox.showinfo("Success", "Data saved successfully!")
-        entry_name.delete(0, "end")
-        entry_email.delete(0, "end")
+        # Sidebar (menu)
+        self.sidebar = ctk.CTkFrame(self, width=200, corner_radius=0)
+        self.sidebar.grid(row=0, column=0, sticky="nswe")
 
-    except Exception as e:
-        messagebox.showerror("Error", str(e))
+        self.logo = ctk.CTkLabel(self.sidebar, text="Main Menu", font=ctk.CTkFont(size=18, weight="bold"))
+        self.logo.pack(pady=20)
 
-# GUI App
-app = ctk.CTk()
-app.title("CustomTkinter + MariaDB")
-app.geometry("400x250")
+        self.btn_login = ctk.CTkButton(self.sidebar, text="Login / Register", command=self.show_login)
+        self.btn_login.pack(pady=10)
 
-label_title = ctk.CTkLabel(
-    app, text="User Registration Form",
-    font=ctk.CTkFont(size=18, weight="bold")
-)
-label_title.pack(pady=20)
+        self.btn_add = ctk.CTkButton(self.sidebar, text="Add Expense / Income", command=self.show_add)
+        self.btn_add.pack(pady=10)
 
-frame = ctk.CTkFrame(app)
-frame.pack(pady=10, padx=20, fill="both", expand=True)
+        self.btn_history = ctk.CTkButton(self.sidebar, text="History", command=self.show_history)
+        self.btn_history.pack(pady=10)
 
-label_name = ctk.CTkLabel(frame, text="Name:")
-label_name.grid(row=0, column=0, padx=10, pady=10, sticky="w")
-entry_name = ctk.CTkEntry(frame, width=200)
-entry_name.grid(row=0, column=1, padx=10, pady=10)
+        self.btn_summary = ctk.CTkButton(self.sidebar, text="Summary", command=self.show_summary)
+        self.btn_summary.pack(pady=10)
 
-label_email = ctk.CTkLabel(frame, text="Email:")
-label_email.grid(row=1, column=0, padx=10, pady=10, sticky="w")
-entry_email = ctk.CTkEntry(frame, width=200)
-entry_email.grid(row=1, column=1, padx=10, pady=10)
+        self.btn_budget = ctk.CTkButton(self.sidebar, text="Budget", command=self.show_budget)
+        self.btn_budget.pack(pady=10)
 
-btn_save = ctk.CTkButton(app, text="Save Data", command=save_data)
-btn_save.pack(pady=10)
+        # Main content area
+        self.content = ctk.CTkFrame(self, corner_radius=10)
+        self.content.grid(row=0, column=1, sticky="nswe", padx=10, pady=10)
 
-app.mainloop()
+        self.current_page = None
+        self.show_home()
+
+    # ========== Page Switching ==========
+    def clear_content(self):
+        for widget in self.content.winfo_children():
+            widget.destroy()
+
+    def show_home(self):
+        self.clear_content()
+        label = ctk.CTkLabel(self.content, text="Welcome to Personal Finance App",
+                             font=ctk.CTkFont(size=20, weight="bold"))
+        label.pack(pady=50)
+
+    def show_login(self):
+        self.clear_content()
+        label = ctk.CTkLabel(self.content, text="Login / Register Page", font=ctk.CTkFont(size=18))
+        label.pack(pady=20)
+
+        # Example form
+        entry_user = ctk.CTkEntry(self.content, placeholder_text="Username")
+        entry_user.pack(pady=5)
+        entry_pass = ctk.CTkEntry(self.content, placeholder_text="Password", show="*")
+        entry_pass.pack(pady=5)
+
+        btn_login = ctk.CTkButton(self.content, text="Login")
+        btn_login.pack(pady=5)
+
+        btn_register = ctk.CTkButton(self.content, text="Register")
+        btn_register.pack(pady=5)
+
+    def show_add(self):
+        self.clear_content()
+        label = ctk.CTkLabel(self.content, text="Add Expense / Income", font=ctk.CTkFont(size=18))
+        label.pack(pady=20)
+
+        entry_amount = ctk.CTkEntry(self.content, placeholder_text="Amount")
+        entry_amount.pack(pady=5)
+
+        entry_desc = ctk.CTkEntry(self.content, placeholder_text="Description")
+        entry_desc.pack(pady=5)
+
+        btn_expense = ctk.CTkButton(self.content, text="Add Expense")
+        btn_expense.pack(pady=5)
+
+        btn_income = ctk.CTkButton(self.content, text="Add Income")
+        btn_income.pack(pady=5)
+
+    def show_history(self):
+        self.clear_content()
+        label = ctk.CTkLabel(self.content, text="Transaction History", font=ctk.CTkFont(size=18))
+        label.pack(pady=20)
+
+    def show_summary(self):
+        self.clear_content()
+        label = ctk.CTkLabel(self.content, text="Summary", font=ctk.CTkFont(size=18))
+        label.pack(pady=20)
+
+    def show_budget(self):
+        self.clear_content()
+        label = ctk.CTkLabel(self.content, text="Budget", font=ctk.CTkFont(size=18))
+        label.pack(pady=20)
+
+
+# ========== Run App ==========
+if __name__ == "__main__":
+    app = FinanceApp()
+    app.mainloop()
