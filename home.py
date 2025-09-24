@@ -5,101 +5,124 @@ from PIL import Image, ImageTk
 class FinanceApp(ctk.CTk):
     def __init__(self):
         super().__init__()
-
-        self.title("Incomes-Expense App")
-        self.geometry("1100x650")
-        self.minsize(900, 600)
+        self.title("CashMate App")
+        self.geometry("360x640")  # Mobile-like aspect ratio
+        self.resizable(False, False) # Fixed size for mobile UI
 
         # Theme
-        ctk.set_appearance_mode("Dark")
+        ctk.set_appearance_mode("light")
         ctk.set_default_color_theme("green")
 
-        # Layout
-        self.grid_columnconfigure(1, weight=1)
-        self.grid_rowconfigure(0, weight=1)
+        # Container for all frames
+        self.container = ctk.CTkFrame(self)
+        self.container.pack(side="top", fill="both", expand=True)
+        self.container.grid_rowconfigure(0, weight=1)
+        self.container.grid_columnconfigure(0, weight=1)
 
-        # ================= Sidebar =================
-        self.sidebar = ctk.CTkFrame(self, width=280, corner_radius=0, fg_color="#1e8449")
-        self.sidebar.grid(row=0, column=0, sticky="nswe")
-        self.sidebar.grid_rowconfigure(6, weight=1)  # push footer down
+        self.frames = {}
+        # Initialize and store all page frames
+        self.show_frame("MainMenuPage") # Start with the main menu
 
+    def show_frame(self, page_name):
+        """Show a specific page frame."""
+        for frame in self.container.winfo_children():
+            frame.destroy()
+        
+        if page_name == "MainMenuPage":
+            frame = MainMenuPage(self.container, self)
+        elif page_name == "HistoryPage":
+            frame = GenericPage(self.container, "📜 Transaction History", self)
+        elif page_name == "AddPage":
+            frame = GenericPage(self.container, "➕ Add Expense / Income", self)
+        elif page_name == "SummaryPage":
+            frame = GenericPage(self.container, "📊 Summary", self)
+        elif page_name == "BudgetPage":
+            frame = GenericPage(self.container, "💰 Budget", self)
+        elif page_name == "LoginPage":
+            frame = GenericPage(self.container, "🔑 Login / Register", self)
+        else:
+            return  # Invalid page name
+
+        self.frames[page_name] = frame
+        frame.grid(row=0, column=0, sticky="nsew")
+        frame.tkraise()
+
+# --- Page Frames ---
+
+class MainMenuPage(ctk.CTkFrame):
+    def __init__(self, parent, controller):
+        ctk.CTkFrame.__init__(self, parent, fg_color="#c8e6c9")
+        
+        # App Header (as seen in the image)
+        header_frame = ctk.CTkFrame(self, corner_radius=0, height=100, fg_color="#c8e6c9")
+        header_frame.pack(side="top", fill="x")
+        
         # Load piggy icon
         try:
             self.icon_pig = ctk.CTkImage(Image.open("piggy.png"), size=(45, 45))
         except:
             self.icon_pig = None
 
-        # Logo
-        self.logo = ctk.CTkLabel(self.sidebar, text=" Personal Finance", image=self.icon_pig,
-                                 compound="left", font=ctk.CTkFont(size=20, weight="bold"),
-                                 text_color="white")
-        self.logo.pack(pady=(20,30))
+        bank_label = ctk.CTkLabel(header_frame, text="BANK", image=self.icon_pig, compound="top", font=ctk.CTkFont(size=24, weight="bold"))
+        bank_label.pack(pady=(20, 0))
+        
+        app_label = ctk.CTkLabel(header_frame, text="CashMate App", font=ctk.CTkFont(size=18))
+        app_label.pack()
 
-        # Buttons with icon-like effect
-        btn_params = dict(height=55, width=220, font=ctk.CTkFont(size=16, weight="bold"),
-                          fg_color="#27ae60", hover_color="#2ecc71")
-        self.btn_login = ctk.CTkButton(self.sidebar, text="Login / Register", **btn_params,
-                                       command=self.show_login)
-        self.btn_add = ctk.CTkButton(self.sidebar, text="Add Expense / Income", **btn_params,
-                                     command=self.show_add)
-        self.btn_history = ctk.CTkButton(self.sidebar, text="History", **btn_params,
-                                         command=self.show_history)
-        self.btn_summary = ctk.CTkButton(self.sidebar, text="Summary", **btn_params,
-                                         command=self.show_summary)
-        self.btn_budget = ctk.CTkButton(self.sidebar, text="Budget", **btn_params,
-                                        command=self.show_budget)
+        # Menu Buttons (matching the original code's options)
+        menu_frame = ctk.CTkFrame(self, fg_color="#e0ffe1", corner_radius=20, border_width=2, border_color="#1e8449")
+        menu_frame.pack(pady=40, padx=20, fill="x")
 
-        for btn in [self.btn_login, self.btn_add, self.btn_history, self.btn_summary, self.btn_budget]:
-            btn.pack(pady=10)
+        btn_params = dict(height=50, width=250, font=ctk.CTkFont(size=16, weight="bold"),
+                          fg_color="#1e8449", hover_color="#27ae60")
 
-        # Footer
-        self.footer = ctk.CTkLabel(self.sidebar, text="© 2025 FinanceApp", font=ctk.CTkFont(size=12))
-        self.footer.pack(side="bottom", pady=20)
+        # Buttons mapped to show specific pages
+        btn_login = ctk.CTkButton(menu_frame, text="Login / Register", **btn_params, command=lambda: controller.show_frame("LoginPage"))
+        btn_login.pack(pady=(20, 10))
 
-        # ================= Main Content =================
-        self.content = ctk.CTkFrame(self, corner_radius=20, fg_color="#145a32")
-        self.content.grid(row=0, column=1, sticky="nswe", padx=(10,10), pady=10)
-        self.content.grid_columnconfigure(0, weight=1)
-        self.content.grid_rowconfigure(0, weight=1)
+        btn_add = ctk.CTkButton(menu_frame, text="Add Expense / Income", **btn_params, command=lambda: controller.show_frame("AddPage"))
+        btn_add.pack(pady=10)
 
-        self.show_home()
+        btn_history = ctk.CTkButton(menu_frame, text="History", **btn_params, command=lambda: controller.show_frame("HistoryPage"))
+        btn_history.pack(pady=10)
 
-    # ========== Page Switching ==========
-    def clear_content(self):
-        for widget in self.content.winfo_children():
-            widget.destroy()
+        btn_summary = ctk.CTkButton(menu_frame, text="Summary", **btn_params, command=lambda: controller.show_frame("SummaryPage"))
+        btn_summary.pack(pady=10)
+        
+        btn_budget = ctk.CTkButton(menu_frame, text="Budget", **btn_params, command=lambda: controller.show_frame("BudgetPage"))
+        btn_budget.pack(pady=(10, 20))
 
-    def create_card(self, text, emoji=""):
-        card = ctk.CTkFrame(self.content, corner_radius=20, fg_color="#27ae60", border_width=3, border_color="#2ecc71")
+class GenericPage(ctk.CTkFrame):
+    def __init__(self, parent, text, controller):
+        ctk.CTkFrame.__init__(self, parent, fg_color="#c8e6c9")
+        
+        # App Header
+        header_frame = ctk.CTkFrame(self, corner_radius=0, height=100, fg_color="#c8e6c9")
+        header_frame.pack(side="top", fill="x")
+        
+        # Load piggy icon
+        try:
+            self.icon_pig = ctk.CTkImage(Image.open("piggy.png"), size=(45, 45))
+        except:
+            self.icon_pig = None
+        
+        bank_label = ctk.CTkLabel(header_frame, text="BANK", image=self.icon_pig, compound="top", font=ctk.CTkFont(size=24, weight="bold"))
+        bank_label.pack(pady=(20, 0))
+        
+        app_label = ctk.CTkLabel(header_frame, text="CashMate App", font=ctk.CTkFont(size=18))
+        app_label.pack()
+
+        # Content Card
+        card = ctk.CTkFrame(self, corner_radius=20, fg_color="#27ae60", border_width=3, border_color="#2ecc71")
         card.pack(pady=40, padx=40, fill="both", expand=True)
-        label = ctk.CTkLabel(card, text=f"{emoji} {text}", font=ctk.CTkFont(size=28, weight="bold"),
-                             text_color="white")
+        label = ctk.CTkLabel(card, text=text, font=ctk.CTkFont(size=28, weight="bold"), text_color="white")
         label.pack(expand=True)
-        return card
 
-    def show_home(self):
-        self.clear_content()
-        self.create_card("Welcome to Personal Finance App", "🐷")
-
-    def show_login(self):
-        self.clear_content()
-        self.create_card("Login / Register Page", "🔑")
-
-    def show_add(self):
-        self.clear_content()
-        self.create_card("Add Expense / Income", "➕")
-
-    def show_history(self):
-        self.clear_content()
-        self.create_card("Transaction History", "📜")
-
-    def show_summary(self):
-        self.clear_content()
-        self.create_card("Summary", "📊")
-
-    def show_budget(self):
-        self.clear_content()
-        self.create_card("Budget", "💰")
+        # Back button
+        back_btn = ctk.CTkButton(self, text="Back to Home", command=lambda: controller.show_frame("MainMenuPage"),
+                                  height=40, font=ctk.CTkFont(size=16, weight="bold"),
+                                  fg_color="#1e8449", hover_color="#27ae60")
+        back_btn.pack(side="bottom", pady=20)
 
 # ========== Run App ==========
 if __name__ == "__main__":
