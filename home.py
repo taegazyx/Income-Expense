@@ -6,7 +6,7 @@ class FinanceApp(ctk.CTk):
     def __init__(self):
         super().__init__()
 
-        self.title("Personal Finance App")
+        self.title("Incomes-Expense App")
         self.geometry("1000x650")
         self.minsize(900, 600)
 
@@ -31,7 +31,7 @@ class FinanceApp(ctk.CTk):
             self.icon_pig = None
 
         # Logo
-        self.logo = ctk.CTkLabel(self.sidebar, text=" Personal Finance", image=self.icon_pig,
+        self.logo = ctk.CTkLabel(self.sidebar, text=" Incomes Expense", image=self.icon_pig,
                                  compound="left", font=ctk.CTkFont(size=24, weight="bold"),
                                  text_color="white")
         self.logo.pack(pady=(20,50))
