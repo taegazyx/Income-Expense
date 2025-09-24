@@ -1,7 +1,7 @@
 import customtkinter as ctk
 
 # Theme settings
-ctk.set_appearance_mode("light")  # "dark" or "light"
+ctk.set_appearance_mode("green")  # "dark" or "light"
 ctk.set_default_color_theme("green")  # "green", "dark-blue"
 
 class ExpenseApp(ctk.CTk):
@@ -16,7 +16,7 @@ class ExpenseApp(ctk.CTk):
         self.grid_rowconfigure(0, weight=1)     # ให้ sidebar ขยายเต็มความสูง
 
         # --- Sidebar ---
-        self.sidebar = ctk.CTkFrame(self, width=250, corner_radius=0, fg_color="#2e2e2e")  # กำหนดสีพื้น Sidebar
+        self.sidebar = ctk.CTkFrame(self, width=250, corner_radius=0, fg_color="#228B22")  # กำหนดสีพื้น Sidebar
         self.sidebar.grid(row=0, column=0, sticky="nswe")
 
         self.sidebar_label = ctk.CTkLabel(
@@ -50,7 +50,7 @@ class ExpenseApp(ctk.CTk):
             btn.pack(pady=12, padx=20, fill="x")  # ปุ่มกว้างเต็ม Sidebar
 
         # --- Content ---
-        self.content = ctk.CTkFrame(self, corner_radius=10, fg_color="#f0f0f0")
+        self.content = ctk.CTkFrame(self, corner_radius=10, fg_color="#32CD32")
         self.content.grid(row=0, column=1, sticky="nswe", padx=20, pady=20)
 
         self.content_label = ctk.CTkLabel(
