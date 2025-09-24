@@ -53,28 +53,40 @@ class MainMenuPage(ctk.CTkFrame):
     def __init__(self, parent, controller):
         ctk.CTkFrame.__init__(self, parent, fg_color="#c8e6c9")
         
-        # App Header (as seen in the image)
-        header_frame = ctk.CTkFrame(self, corner_radius=0, height=100, fg_color="#c8e6c9")
+        # App Header
+        header_frame = ctk.CTkFrame(self, corner_radius=0, height=120, fg_color="#c8e6c9")
         header_frame.pack(side="top", fill="x")
         
-        # Load piggy icon
+        # Load piggy icon (ใหญ่ขึ้น)
         try:
-            self.icon_pig = ctk.CTkImage(Image.open("piggy.png"), size=(45, 45))
+            self.icon_pig = ctk.CTkImage(Image.open("piggy.png"), size=(100, 100))
         except:
             self.icon_pig = None
 
-        bank_label = ctk.CTkLabel(header_frame, text="BANK", image=self.icon_pig, compound="top", font=ctk.CTkFont(size=24, weight="bold"))
-        bank_label.pack(pady=(20, 0))
+        bank_label = ctk.CTkLabel(
+            header_frame, text="BANK",
+            image=self.icon_pig, compound="top",
+            font=ctk.CTkFont(size=28, weight="bold")
+        )
+        bank_label.pack(pady=(15, 0))
         
-        app_label = ctk.CTkLabel(header_frame, text="CashMate App", font=ctk.CTkFont(size=18))
+        app_label = ctk.CTkLabel(header_frame, text="CashMate App", font=ctk.CTkFont(size=20))
         app_label.pack()
 
-        # Menu Buttons (matching the original code's options)
-        menu_frame = ctk.CTkFrame(self, fg_color="#e0ffe1", corner_radius=20, border_width=2, border_color="#1e8449")
+        # เมนูโค้งมน
+        menu_frame = ctk.CTkFrame(
+            self, fg_color="#e0ffe1",
+            corner_radius=50,  # กรอบเมนูโค้งมน
+            border_width=2, border_color="#1e8449"
+        )
         menu_frame.pack(pady=40, padx=20, fill="x")
 
-        btn_params = dict(height=50, width=250, font=ctk.CTkFont(size=16, weight="bold"),
-                          fg_color="#1e8449", hover_color="#27ae60")
+        btn_params = dict(
+            height=50, width=250,
+            font=ctk.CTkFont(size=16, weight="bold"),
+            fg_color="#1e8449", hover_color="#27ae60",
+            corner_radius=25  # ปุ่มโค้งมน
+        )
 
         # Buttons mapped to show specific pages
         btn_login = ctk.CTkButton(menu_frame, text="Login / Register", **btn_params, command=lambda: controller.show_frame("LoginPage"))
@@ -97,31 +109,43 @@ class GenericPage(ctk.CTkFrame):
         ctk.CTkFrame.__init__(self, parent, fg_color="#c8e6c9")
         
         # App Header
-        header_frame = ctk.CTkFrame(self, corner_radius=0, height=100, fg_color="#c8e6c9")
+        header_frame = ctk.CTkFrame(self, corner_radius=0, height=120, fg_color="#c8e6c9")
         header_frame.pack(side="top", fill="x")
         
-        # Load piggy icon
+        # Load piggy icon (ใหญ่ขึ้น)
         try:
-            self.icon_pig = ctk.CTkImage(Image.open("piggy.png"), size=(45, 45))
+            self.icon_pig = ctk.CTkImage(Image.open("piggy.png"), size=(100, 100))
         except:
             self.icon_pig = None
         
-        bank_label = ctk.CTkLabel(header_frame, text="BANK", image=self.icon_pig, compound="top", font=ctk.CTkFont(size=24, weight="bold"))
-        bank_label.pack(pady=(20, 0))
+        bank_label = ctk.CTkLabel(
+            header_frame, text="BANK",
+            image=self.icon_pig, compound="top",
+            font=ctk.CTkFont(size=28, weight="bold")
+        )
+        bank_label.pack(pady=(15, 0))
         
-        app_label = ctk.CTkLabel(header_frame, text="CashMate App", font=ctk.CTkFont(size=18))
+        app_label = ctk.CTkLabel(header_frame, text="CashMate App", font=ctk.CTkFont(size=20))
         app_label.pack()
 
-        # Content Card
-        card = ctk.CTkFrame(self, corner_radius=20, fg_color="#27ae60", border_width=3, border_color="#2ecc71")
+        # Content Card โค้งมน
+        card = ctk.CTkFrame(
+            self, corner_radius=50,  # การ์ดโค้งมน
+            fg_color="#27ae60", border_width=3, border_color="#2ecc71"
+        )
         card.pack(pady=40, padx=40, fill="both", expand=True)
+        
         label = ctk.CTkLabel(card, text=text, font=ctk.CTkFont(size=28, weight="bold"), text_color="white")
         label.pack(expand=True)
 
         # Back button
-        back_btn = ctk.CTkButton(self, text="Back to Home", command=lambda: controller.show_frame("MainMenuPage"),
-                                  height=40, font=ctk.CTkFont(size=16, weight="bold"),
-                                  fg_color="#1e8449", hover_color="#27ae60")
+        back_btn = ctk.CTkButton(
+            self, text="Back to Home",
+            command=lambda: controller.show_frame("MainMenuPage"),
+            height=40, font=ctk.CTkFont(size=16, weight="bold"),
+            fg_color="#1e8449", hover_color="#27ae60",
+            corner_radius=20  # ปุ่ม back โค้งมนด้วย
+        )
         back_btn.pack(side="bottom", pady=20)
 
 # ========== Run App ==========
