@@ -7,51 +7,55 @@ class FinanceApp(ctk.CTk):
         super().__init__()
 
         self.title("Personal Finance App")
-        self.geometry("900x600")
-        self.minsize(800, 500)
+        self.geometry("1000x650")
+        self.minsize(900, 600)
 
-        # set theme
+        # Theme
         ctk.set_appearance_mode("System")
         ctk.set_default_color_theme("green")
 
-        # configure layout
+        # Layout
         self.grid_columnconfigure(1, weight=1)
         self.grid_rowconfigure(0, weight=1)
 
         # ================= Sidebar =================
-        self.sidebar = ctk.CTkFrame(self, width=250, corner_radius=15, fg_color="#27ae60")
-        self.sidebar.grid(row=0, column=0, sticky="nswe", padx=(10, 5), pady=10)
+        self.sidebar = ctk.CTkFrame(self, width=300, corner_radius=20, fg_color="#27ae60")
+        self.sidebar.grid(row=0, column=0, sticky="nswe", padx=(10,5), pady=10)
 
         # Load piggy icon
         try:
             self.icon_pig = ctk.CTkImage(light_image=Image.open("piggy.png"),
                                          dark_image=Image.open("piggy.png"),
-                                         size=(40, 40))
+                                         size=(50,50))
         except:
             self.icon_pig = None
 
         # Logo
         self.logo = ctk.CTkLabel(self.sidebar, text=" Personal Finance", image=self.icon_pig,
-                                 compound="left", font=ctk.CTkFont(size=22, weight="bold"),
+                                 compound="left", font=ctk.CTkFont(size=24, weight="bold"),
                                  text_color="white")
-        self.logo.pack(pady=(20, 40))
+        self.logo.pack(pady=(20,50))
 
-        # Menu Buttons
-        btn_params = dict(height=50, width=200, font=ctk.CTkFont(size=16, weight="bold"))
-        self.btn_login = ctk.CTkButton(self.sidebar, text="Login / Register", **btn_params, command=self.show_login)
-        self.btn_add = ctk.CTkButton(self.sidebar, text="Add Expense / Income", **btn_params, command=self.show_add)
-        self.btn_history = ctk.CTkButton(self.sidebar, text="History", **btn_params, command=self.show_history)
-        self.btn_summary = ctk.CTkButton(self.sidebar, text="Summary", **btn_params, command=self.show_summary)
-        self.btn_budget = ctk.CTkButton(self.sidebar, text="Budget", **btn_params, command=self.show_budget)
+        # Buttons
+        btn_params = dict(height=60, width=260, font=ctk.CTkFont(size=18, weight="bold"))
+        self.btn_login = ctk.CTkButton(self.sidebar, text="Login / Register", **btn_params,
+                                       command=self.show_login, fg_color="#2ecc71", hover_color="#58d68d")
+        self.btn_add = ctk.CTkButton(self.sidebar, text="Add Expense / Income", **btn_params,
+                                     command=self.show_add, fg_color="#2ecc71", hover_color="#58d68d")
+        self.btn_history = ctk.CTkButton(self.sidebar, text="History", **btn_params,
+                                         command=self.show_history, fg_color="#2ecc71", hover_color="#58d68d")
+        self.btn_summary = ctk.CTkButton(self.sidebar, text="Summary", **btn_params,
+                                         command=self.show_summary, fg_color="#2ecc71", hover_color="#58d68d")
+        self.btn_budget = ctk.CTkButton(self.sidebar, text="Budget", **btn_params,
+                                        command=self.show_budget, fg_color="#2ecc71", hover_color="#58d68d")
 
         for btn in [self.btn_login, self.btn_add, self.btn_history, self.btn_summary, self.btn_budget]:
-            btn.pack(pady=8)
+            btn.pack(pady=12)
 
         # ================= Main Content =================
-        self.content = ctk.CTkFrame(self, corner_radius=15, fg_color="transparent")
+        self.content = ctk.CTkFrame(self, corner_radius=20, fg_color="#58d68d")
         self.content.grid(row=0, column=1, sticky="nswe", padx=(5,10), pady=10)
 
-        # Show Home by default
         self.show_home()
 
     # ========== Page Switching ==========
@@ -60,9 +64,9 @@ class FinanceApp(ctk.CTk):
             widget.destroy()
 
     def create_card(self, text):
-        card = ctk.CTkFrame(self.content, corner_radius=15, fg_color="#58d68d")
-        card.pack(pady=20, padx=20, fill="both", expand=True)
-        label = ctk.CTkLabel(card, text=text, font=ctk.CTkFont(size=22, weight="bold"),
+        card = ctk.CTkFrame(self.content, corner_radius=20, fg_color="#2ecc71")
+        card.pack(pady=30, padx=30, fill="both", expand=True)
+        label = ctk.CTkLabel(card, text=text, font=ctk.CTkFont(size=26, weight="bold"),
                              text_color="white")
         label.pack(expand=True)
         return card
